@@ -1,0 +1,25 @@
+id: delivery
+version: "0.2.0"
+start: 01-requirement
+limits:
+  maxStageVisits: 3
+nodes:
+  - { id: 01-requirement, type: task, stage: 01-requirement, next: H1 }
+  - { id: H1, type: approval, role: product-owner, next: 02-design, reject: 01-requirement }
+  - { id: 02-design, type: task, stage: 02-design, next: H2 }
+  - { id: H2, type: approval, role: engineering-owner, next: 03-develop, reject: 02-design }
+  - { id: 03-develop, type: task, stage: 03-develop, next: H3 }
+  - { id: H3, type: approval, role: engineering-owner, next: 04-review, reject: 03-develop }
+  - { id: 04-review, type: task, stage: 04-review, next: H4, routes: { failed: 03-develop } }
+  - { id: H4, type: approval, role: code-owner, next: 05-test, reject: 03-develop }
+  - { id: 05-test, type: task, stage: 05-test, next: H5, routes: { failed: 03-develop } }
+  - { id: H5, type: approval, role: qa-owner, next: 06-release, reject: 05-test }
+  - { id: 06-release, type: task, stage: 06-release, next: H6 }
+  - { id: H6, type: approval, role: merge-owner, next: release-build, reject: 06-release }
+  - { id: release-build, type: task, stage: 06-release, operation: merge-build-verify, next: H7, routes: { failed: 03-develop } }
+  - { id: H7, type: approval, role: release-owner, next: release-publish, reject: 06-release }
+  - { id: release-publish, type: task, stage: 06-release, operation: publish-and-readback, next: 07-observe }
+  - { id: 07-observe, type: task, stage: 07-observe, next: done, routes: { failed: incident } }
+  - { id: incident, type: approval, role: incident-owner, next: release-rollback, reject: 03-develop }
+  - { id: release-rollback, type: task, stage: 06-release, operation: rollback-and-verify, next: 07-observe }
+  - { id: done, type: end }

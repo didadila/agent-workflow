@@ -1,0 +1,10 @@
+{
+  "name": "@agent-workflow/storage",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.js", "./file": "./src/file.js" },
+  "files": ["src"],
+  "dependencies": { "@agent-workflow/core": "0.1.0" },
+  "engines": { "node": ">=22" },
+  "license": "UNLICENSED"
+}

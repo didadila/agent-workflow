@@ -1,0 +1,4 @@
+bindings:
+  document.read: { id: aone-km.document-read, version: '1' }
+  requirement.read: { id: supplied-requirement.read, version: '1' }
+# Other capabilities remain unbound until their actual repository/platform is established.

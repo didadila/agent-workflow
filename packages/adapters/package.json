@@ -1,0 +1,14 @@
+{
+  "name": "@agent-workflow/adapters",
+  "version": "0.2.0",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src", "agent-engines", "tools", "flow-backends"
+  ],
+  "dependencies": {},
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED"
+}

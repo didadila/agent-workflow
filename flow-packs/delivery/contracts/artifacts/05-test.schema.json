@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "测试验收",
+  "type": "object",
+  "required": [
+    "test-report",
+    "defect-report"
+  ],
+  "properties": {
+    "test-report": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "defect-report": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false
+}

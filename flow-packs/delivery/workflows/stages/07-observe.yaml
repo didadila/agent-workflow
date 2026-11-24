@@ -1,0 +1,17 @@
+id: 07-observe
+name: 上线观察与归档
+worker: analyst
+method: method.observe
+tools:
+  - release.status
+  - metrics.query
+  - logs.query
+  - test.execute
+artifacts:
+  - observation-report
+  - delivery-summary
+checks:
+  - published_version_verified
+  - smoke_passed
+  - observation_window_met
+  - remaining_items_owned

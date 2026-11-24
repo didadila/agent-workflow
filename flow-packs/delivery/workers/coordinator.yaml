@@ -1,0 +1,4 @@
+id: coordinator
+version: "1"
+responsibility: 需求组织、澄清、交接与进度协调；不代替业务方做取舍。
+engine: default

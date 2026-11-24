@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "合版与发布",
+  "type": "object",
+  "required": [
+    "release-manifest"
+  ],
+  "properties": {
+    "release-manifest": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,10 @@
+id: default
+name: Delivery project
+repositories: []
+platforms: []
+businessSync:
+  timing: unspecified
+  waitForBusinessVerification: unspecified
+observation:
+  window: null
+  thresholds: {}

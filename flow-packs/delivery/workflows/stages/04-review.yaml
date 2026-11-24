@@ -1,0 +1,19 @@
+id: 04-review
+name: 代码评审与影响分析
+inspectionPolicy: { requiresObservation: true }
+worker: reviewer
+method: method.review
+tools:
+  - repo.diff
+  - source.search
+  - source.references
+  - owner.resolve
+artifacts:
+  - review
+  - impact
+  - regression-requirements
+checks:
+  - blocking_defects_resolved
+  - historical_impact_known
+  - regression_defined
+  - head_bound

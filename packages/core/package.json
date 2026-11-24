@@ -1,0 +1,9 @@
+{
+  "name": "@agent-workflow/core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "engines": { "node": ">=22" },
+  "license": "UNLICENSED"
+}

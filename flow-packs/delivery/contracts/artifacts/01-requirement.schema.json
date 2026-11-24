@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "需求澄清",
+  "type": "object",
+  "required": [
+    "requirement",
+    "acceptance-criteria",
+    "open-issues"
+  ],
+  "properties": {
+    "requirement": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "acceptance-criteria": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "open-issues": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "技术方案",
+  "type": "object",
+  "required": [
+    "technical-plan",
+    "task-graph",
+    "test-plan"
+  ],
+  "properties": {
+    "technical-plan": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "task-graph": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "test-plan": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false
+}

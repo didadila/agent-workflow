@@ -1,0 +1,16 @@
+{
+  "name": "@agent-workflow/artifact-store",
+  "version": "0.2.0",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@agent-workflow/core": "0.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED"
+}

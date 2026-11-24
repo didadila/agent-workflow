@@ -1,0 +1,16 @@
+id: 02-design
+name: 技术方案
+worker: developer
+method: method.design
+tools:
+  - source.search
+  - api.contract.read
+artifacts:
+  - technical-plan
+  - task-graph
+  - test-plan
+checks:
+  - acceptance_mapped
+  - baseline_defined
+  - compatibility_considered
+  - rollback_defined

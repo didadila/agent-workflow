@@ -1,0 +1,10 @@
+version: "1"
+roles:
+  product-owner: []
+  engineering-owner: []
+  code-owner: []
+  qa-owner: []
+  merge-owner: []
+  release-owner: []
+  incident-owner: []
+# 使用方填认证主体；HTTP 调用方不能自行冒充 actor。

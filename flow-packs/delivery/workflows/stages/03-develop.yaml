@@ -1,0 +1,20 @@
+id: 03-develop
+name: 开发与自测
+inspectionPolicy: { requiresObservation: true }
+worker: developer
+method: method.develop
+tools:
+  - workspace.prepare
+  - code.edit
+  - command.run
+  - build.run
+  - test.deploy
+  - test.execute
+  - evidence.store
+artifacts:
+  - code-version
+  - self-test
+checks:
+  - checks_passed
+  - latest_code_verified
+  - acceptance_accounted

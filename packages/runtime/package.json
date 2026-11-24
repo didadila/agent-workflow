@@ -1,0 +1,10 @@
+{
+  "name": "@agent-workflow/runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.js", "./tools": "./src/tool-executor.js", "./capabilities": "./src/capabilities.js" },
+  "files": ["src"],
+  "dependencies": { "@agent-workflow/core": "0.1.0", "ajv": "^8.17.1" },
+  "engines": { "node": ">=22" },
+  "license": "UNLICENSED"
+}

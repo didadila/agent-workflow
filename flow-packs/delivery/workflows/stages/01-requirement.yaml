@@ -1,0 +1,16 @@
+id: 01-requirement
+name: 需求澄清
+worker: coordinator
+method: method.requirement
+tools:
+  - document.read
+  - requirement.read
+artifacts:
+  - requirement
+  - acceptance-criteria
+  - open-issues
+checks:
+  - scope_defined
+  - acceptance_testable
+  - critical_questions_resolved
+  - dependencies_owned

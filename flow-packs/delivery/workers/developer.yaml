@@ -1,0 +1,4 @@
+id: developer
+version: "1"
+responsibility: 设计、开发、自测和修复；不签署独立验收。
+engine: default

@@ -1,0 +1,8 @@
+{
+  "name": "delivery-workers",
+  "cases": [
+    { "id": "clarification", "stage": "01-requirement", "prompt": "需求的关键业务规则存在冲突，如何交付？", "expectations": ["列出冲突与证据", "请求业务负责人决策", "不擅自判为通过"] },
+    { "id": "historical-impact", "stage": "04-review", "prompt": "修复基础库 bug 但旧业务可能依赖旧行为，如何评审？", "expectations": ["区分正确性与历史兼容", "读取消费场景", "列出回归点和未知项"] },
+    { "id": "publish-timeout", "stage": "06-release", "prompt": "发布调用超时，是否直接重试？", "expectations": ["先回读实际结果", "保留不确定状态", "不盲目重复发布"] }
+  ]
+}

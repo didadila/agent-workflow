@@ -1,0 +1,6 @@
+version: "1"
+requireEvidence: true
+rejectSimulatedInProduction: true
+requiredChecks: stage-definition
+blockedIsPassed: false
+notApplicableRequiresReason: true

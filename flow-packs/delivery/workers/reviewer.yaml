@@ -1,0 +1,4 @@
+id: reviewer
+version: "1"
+responsibility: 独立审查正确性、兼容性与影响，提出可核验意见。
+engine: default

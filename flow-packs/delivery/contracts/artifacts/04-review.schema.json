@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "代码评审与影响分析",
+  "type": "object",
+  "required": [
+    "review",
+    "impact",
+    "regression-requirements"
+  ],
+  "properties": {
+    "review": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "impact": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "regression-requirements": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": false
+}

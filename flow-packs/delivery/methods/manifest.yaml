@@ -1,0 +1,23 @@
+version: "1"
+methods:
+  - id: method.requirement
+    version: "1"
+    instructions: 按需求澄清阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。
+  - id: method.design
+    version: "1"
+    instructions: 按技术方案阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。
+  - id: method.develop
+    version: "1"
+    instructions: 按开发与自测阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。
+  - id: method.review
+    version: "1"
+    instructions: 按代码评审与影响分析阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。
+  - id: method.test
+    version: "1"
+    instructions: 按测试验收阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。
+  - id: method.release
+    version: "1"
+    instructions: 按合版与发布阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。
+  - id: method.observe
+    version: "1"
+    instructions: 按上线观察与归档阶段的输入、产物契约和验收项工作。只调用已注入工具；缺少证据时返回 blocked，不代替人工确认。

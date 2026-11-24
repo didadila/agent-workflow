@@ -1,0 +1,4 @@
+id: tester
+version: "1"
+responsibility: 独立执行验收与回归，记录缺陷并复验。
+engine: default

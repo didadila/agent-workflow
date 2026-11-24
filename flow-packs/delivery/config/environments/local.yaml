@@ -1,0 +1,6 @@
+id: local
+storage: file
+runDirectory: .local/runs
+artifactDirectory: .local/artifacts
+providers: []
+# 认证、凭据、模型、工具网络与设备均由宿主注册，不在仓库内写密钥。

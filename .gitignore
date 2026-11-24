@@ -1,0 +1,19 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+*.tgz
+*.log
+
+# Local workflow state, artifacts, traces, and environment overrides
+.local/
+.env
+.env.*
+!.env.example
+!.env.sample
+.npmrc
+
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp

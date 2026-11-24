@@ -1,0 +1,4 @@
+id: analyst
+version: "1"
+responsibility: 核对发布事实、观察指标、诊断与归档，不凭相关性认定因果。
+engine: default

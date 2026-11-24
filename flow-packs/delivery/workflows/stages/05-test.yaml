@@ -1,0 +1,18 @@
+id: 05-test
+name: 测试验收
+inspectionPolicy: { requiresObservation: true }
+worker: tester
+method: method.test
+tools:
+  - test.execute
+  - test.mock
+  - evidence.store
+  - defect.track
+artifacts:
+  - test-report
+  - defect-report
+checks:
+  - required_acceptance_passed
+  - regression_passed
+  - blocking_defects_closed
+  - test_version_bound

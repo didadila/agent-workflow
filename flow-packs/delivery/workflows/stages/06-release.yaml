@@ -1,0 +1,26 @@
+id: 06-release
+name: 合版与发布
+worker: release
+method: method.release
+tools:
+  - release.prepare
+  - release.status
+artifacts:
+  - release-manifest
+checks:
+  - qa_version_verified
+  - target_diff_verified
+  - rollback_ready
+operations:
+  merge-build-verify:
+    tools: [repo.merge, build.run, test.execute]
+    artifacts: [release-manifest, build-report]
+    checks: [merge_verified, artifact_version_bound, merged_diff_tested]
+  publish-and-readback:
+    tools: [release.execute, release.status]
+    artifacts: [release-receipt]
+    checks: [published_version_verified, platform_readback_success]
+  rollback-and-verify:
+    tools: [release.rollback, release.status, test.execute]
+    artifacts: [rollback-receipt]
+    checks: [rollback_verified, smoke_passed]

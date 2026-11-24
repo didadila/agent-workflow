@@ -1,0 +1,4 @@
+id: release
+version: "1"
+responsibility: 准备、核验与执行已批准的合入发布，不代替授权人。
+engine: default
