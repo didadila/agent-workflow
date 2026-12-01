@@ -1,0 +1,11 @@
+--- a/main.go
++++ b/main.go
+@@ -77,7 +77,7 @@
+ 		item, err := store.get(ctx, id)
+ 		switch {
+ 		case errors.Is(err, errItemMissing):
+-			http.Error(w, "item not found", http.StatusNotFound)
++			http.Error(w, "item not found", http.StatusInternalServerError)
+ 		case err != nil:
+ 			http.Error(w, "inventory unavailable", http.StatusInternalServerError)
+ 		default:

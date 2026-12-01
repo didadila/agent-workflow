@@ -20,7 +20,7 @@
 | knowledge | 研发包内配置预留 | 未实现知识检索/更新闭环 |
 | flow-backends | 对象方法存在性检查的桥接接口 | 未接入通用装配以替换执行内核，未实测平台后端 |
 | evals | 3 条模型评测场景定义及格式检查 | 未执行完整模型评测 |
-| CI | Node 22/24 配置 | 未取得远程执行结果；真实本机使用 Node 25.2.1 |
+| CI | Node 22/24 配置 | 首轮远端 Node 22 和 24 检查通过 |
 
 旧 capability-registry、tool-gateway 包已并入 runtime；artifact-store 只负责存取和完整性；原根目录业务配置移入 flow-packs/delivery。templates/ 是研发交付参考，不是通用框架强制契约。根 contracts/ 中 Provider/event Schema 为参考文件，并未全部挂载到每次调用的 AJV 检查。
 
@@ -29,3 +29,5 @@
 整套数字员工产品未完成：钉钉、真实发布/观察、远程认证、分布式租约、消息认领升级、时间/费用预算和完整业务评测仍未交付。
 
 历史小任务 completed 不代表其旧证据已通过新门禁；新版的真实证明来自非研发摘要任务 1530ef50-a342-4ad0-a534-2760b5cfa9ff。马拉松仍暂停。
+
+Bug 修复试点包含本机监控、持久化队列和 Go 库存示例。运行与边界见 [Bug 修复工作流与监控](bug-repair.md)。

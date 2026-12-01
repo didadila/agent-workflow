@@ -17,3 +17,13 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# Local databases and generated test results
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.test
+*.prof
+test-results/
+playwright-report/

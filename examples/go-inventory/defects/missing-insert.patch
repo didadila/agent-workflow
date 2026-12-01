@@ -1,0 +1,12 @@
+--- a/inventory.go
++++ b/inventory.go
+@@ -53,8 +53,7 @@
+ }
+ 
+ func (s inventory) put(ctx context.Context, value item) error {
+-	_, err := s.db.Exec(ctx, `INSERT INTO inventory_items (id, quantity) VALUES ($1, $2)
+-		ON CONFLICT (id) DO UPDATE SET quantity = EXCLUDED.quantity`, value.ID, value.Quantity)
++	_, err := s.db.Exec(ctx, `UPDATE inventory_items SET quantity = $2 WHERE id = $1`, value.ID, value.Quantity)
+ 	if err != nil {
+ 		return err
+ 	}

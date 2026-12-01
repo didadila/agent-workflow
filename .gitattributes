@@ -1,0 +1,2 @@
+# Unified fixtures encode context lines as a space followed by original indentation.
+examples/go-inventory/defects/*.patch whitespace=-blank-at-eol,-space-before-tab

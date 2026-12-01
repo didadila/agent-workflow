@@ -6,7 +6,7 @@
 
 ## 快速开始
 
-需要 Node.js 22 或更新版本。
+需要 Node.js 22.13 或更新版本。
 
 ```sh
 npm ci
@@ -32,6 +32,19 @@ npm run eval:check
 - **团队交接**。按阻塞类型路由责任人，记录影响、证据、已尝试动作和恢复方式，并生成本地待办。
 
 研发流程依次覆盖需求、设计、开发、评审、测试、发布和观察。每阶段可配置验收标准，人工审批按流程策略启用。
+
+## Bug 修复试点
+
+Go 库存服务使用 PostgreSQL 与 Redis。试点包含三张可重复注入的 Bug 工单，Coder 提出候选补丁，QA 独立执行修前复现与修后回归。通过后进入人工评审，可从本机监控页查看进度和下载补丁。
+
+```sh
+npm run repair:prepare
+npm run repair:serve
+# 另一个终端
+npm run repair -- seed
+```
+
+查看[启动与部署说明](docs/bug-repair.md)。
 
 ## 接入自己的流程
 

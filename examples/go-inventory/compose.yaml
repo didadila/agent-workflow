@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: inventory
+      POSTGRES_USER: inventory
+      POSTGRES_PASSWORD: lab-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventory -d inventory"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    networks: [lab]
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    networks: [lab]
+  inventory:
+    image: agent-workflow-inventory:local
+    build:
+      context: .
+      target: service
+    environment:
+      DATABASE_URL: postgres://inventory:lab-only@db:5432/inventory?sslmode=disable
+      REDIS_ADDR: redis:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [lab, frontend]
+networks:
+  frontend: {}
+  lab:
+    name: agent-workflow-inventory-lab
+    internal: true

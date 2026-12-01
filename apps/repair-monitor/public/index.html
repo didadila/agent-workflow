@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug 修复监控 · Agent Workflow</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/monitor.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">↗</span><span>Agent Workflow</span></div>
+    <div id="connection" class="connection" role="status">正在连接</div>
+  </header>
+  <main>
+    <header class="intro">
+      <div class="project">Go Inventory</div>
+      <h1>Bug 修复监控</h1>
+      <p>查看任务进度、QA 回执和待评审补丁。</p>
+    </header>
+    <section class="metrics" aria-label="任务统计">
+      <article><span>排队</span><strong id="queued">0</strong></article>
+      <article><span>执行中</span><strong id="running">0</strong></article>
+      <article><span>待评审</span><strong id="review_ready">0</strong></article>
+      <article><span>阻塞</span><strong id="blocked">0</strong></article>
+    </section>
+    <div class="panels">
+      <section aria-labelledby="list-title" class="panel">
+        <h2 id="list-title">任务队列</h2>
+        <div id="jobs" class="jobs"></div>
+      </section>
+      <section aria-labelledby="detail-title" class="panel detail">
+        <h2 id="detail-title">执行详情</h2>
+        <div id="detail"><p class="empty">选择任务查看执行记录。</p></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

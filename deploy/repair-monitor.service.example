@@ -1,0 +1,24 @@
+[Unit]
+Description=Agent Workflow Bug Repair Monitor
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=workflow
+WorkingDirectory=/opt/agent-workflow
+Environment=REPAIR_STATE_DIR=/var/lib/agent-workflow-repair
+Environment=REPAIR_PORT=4173
+EnvironmentFile=-/etc/agent-workflow/repair.env
+StateDirectory=agent-workflow-repair
+StateDirectoryMode=0700
+ExecStartPre=/usr/bin/env docker compose -f examples/go-inventory/compose.yaml up -d --wait db redis
+ExecStart=/usr/bin/env node apps/repair-monitor/server.js
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

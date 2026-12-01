@@ -1,0 +1,9 @@
+--- a/inventory.go
++++ b/inventory.go
+@@ -58,5 +58,5 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	return s.cache.Del(ctx, s.prefix+value.ID).Err()
++	return nil
+ }

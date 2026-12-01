@@ -5,12 +5,15 @@ import { randomUUID } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 
 /** Real, separate Agent invocations. Mutations must be requested through injected tools. */
-export function createCodexEngine({ workspace, logDirectory, executable = 'codex', timeout = 180000, maxTurns = 8 }) {
+export function createCodexEngine({ workspace, logDirectory, executable = 'codex', timeout = 180000, maxTurns = 8, ephemeral = false }) {
   return { id: 'codex-cli', version: '3', async execute(request, context) {
+    const { signal } = context;
+    signal?.throwIfAborted();
     const directory = join(logDirectory, context.runId, request.nodeId, `${context.visit ?? 0}-${randomUUID()}`);
     await mkdir(directory, { recursive: true, mode: 0o700 });
     const history = [];
     for (let turn = 0; turn < maxTurns; turn++) {
+      signal?.throwIfAborted();
       const prefix = join(directory, `turn-${turn}`);
       const prompt = `You are a workflow worker, not the orchestrator. Never approve human gates.\n` +
         `A passed task result means its artifacts are ready for the configured next node. Only an actual configured approval node is a human gate. Never invent approvers or extra manual review; when no further action is required, nextActions is empty. Do NOT block a stage merely because a following approval is pending. Block only for genuinely missing facts or evidence and list them precisely.\n` +
@@ -29,24 +32,43 @@ export function createCodexEngine({ workspace, logDirectory, executable = 'codex
       await writeFile(`${prefix}.prompt.txt`, prompt, { mode: 0o600 });
       await context.emit?.('agent.turn.started', { turn, tracePrefix: prefix });
       await new Promise((resolve, reject) => {
-        const child = spawn(executable, ['exec', '--ignore-user-config', '--skip-git-repo-check', '--sandbox', 'read-only',
+        const child = spawn(executable, ['exec', ...(ephemeral ? ['--ephemeral'] : []), '--ignore-user-config', '--skip-git-repo-check', '--sandbox', 'read-only',
           '--json', '--cd', workspace, '--output-last-message', `${prefix}.response.txt`, '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
-        let stdout = '', stderr = '', timedOut = false;
+        let stdout = '', stderr = '', timedOut = false, rateLimited = false, force;
         const trace = createWriteStream(`${prefix}.events.jsonl`, { mode: 0o600 });
-        trace.on('error', error => { child.kill('SIGTERM'); reject(error); });
-        const timer = setTimeout(() => { timedOut = true; child.kill('SIGTERM'); }, timeout);
-        child.stdout.on('data', chunk => { stdout += chunk; trace.write(chunk); }); child.stderr.on('data', chunk => { stderr += chunk; });
+        const stop = () => {
+          if (force) return;
+          child.kill('SIGTERM');
+          force = setTimeout(() => child.kill('SIGKILL'), 2000);
+        };
+        trace.on('error', error => { stop(); reject(error); });
+        const timer = setTimeout(() => { timedOut = true; stop(); }, timeout);
+        signal?.addEventListener('abort', stop, { once: true });
+        if (signal?.aborted) stop();
+        child.stdout.on('data', chunk => { stdout += chunk; trace.write(chunk); });
+        child.stderr.on('data', chunk => {
+          stderr += chunk;
+          if (/retrying sampling request .* in (?:[1-9]\d{1,}|\d{3,})(?:\.\d+)?s\).*last status: 429/.test(stderr)) {
+            rateLimited = true;
+            stop();
+          }
+        });
         child.on('error', error => { clearTimeout(timer); reject(error); });
         child.on('close', async code => {
           clearTimeout(timer);
+          clearTimeout(force);
+          signal?.removeEventListener('abort', stop);
           try {
             await new Promise(resolve => trace.end(resolve));
             await writeFile(`${prefix}.events.jsonl`, stdout, { mode: 0o600 });
             await writeFile(`${prefix}.stderr.txt`, stderr, { mode: 0o600 });
-            if (timedOut) { const error = new Error(`Agent exceeded ${timeout}ms. Inspect ${prefix}.events.jsonl`); error.code = 'AGENT_TIMEOUT'; reject(error); }
+            if (signal?.aborted) reject(signal.reason);
+            else if (rateLimited) reject(Object.assign(new Error('Codex provider returned HTTP 429 and requested a long retry delay'), { code: 'AGENT_RATE_LIMITED' }));
+            else if (timedOut) { const error = new Error(`Agent exceeded ${timeout}ms. Inspect ${prefix}.events.jsonl`); error.code = 'AGENT_TIMEOUT'; reject(error); }
             else code === 0 ? resolve() : reject(new Error(`Agent process failed: ${code}. Inspect ${prefix}.stderr.txt`));
           } catch (error) { reject(error); }
         });
+        child.stdin.on('error', () => {}); // The exit handler reports early child termination.
         child.stdin.end(prompt);
       });
       const text = (await readFile(`${prefix}.response.txt`, 'utf8')).trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');

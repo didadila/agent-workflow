@@ -4,14 +4,18 @@
   "private": true,
   "type": "module",
   "workspaces": ["packages/*"],
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "test": "node --test tests/*.test.js tests/contracts/*.test.js tests/gates/*.test.js tests/workflows/*.test.js",
     "check": "node scripts/check.js",
     "example": "node examples/basic/index.js",
     "delivery": "node apps/cli/index.js",
     "delivery:demo": "node examples/delivery/index.js",
-    "eval:check": "node scripts/validate-evals.js"
+    "eval:check": "node scripts/validate-evals.js",
+    "repair:prepare": "sh scripts/prepare-repair.sh",
+    "repair:check-fixtures": "node scripts/verify-repair-fixtures.js",
+    "repair:serve": "node apps/repair-monitor/server.js",
+    "repair": "node apps/repair-monitor/cli.js"
   },
   "license": "UNLICENSED",
   "devDependencies": { "yaml": "^2.8.1" }
